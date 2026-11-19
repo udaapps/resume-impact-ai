@@ -5,21 +5,19 @@ const baseUrl = "https://www.resumeclimbai.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    // Omit lastModified when the actual content-update date is unknown.
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/ats-resume-checker`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/resume-bullet-generator`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -78,11 +76,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-  url: `${baseUrl}/guides/skills-to-put-on-a-resume-with-no-experience`,
-  lastModified: new Date("2026-08-19"),
-  changeFrequency: "monthly",
-  priority: 0.8,
-},
+      url: `${baseUrl}/guides/skills-to-put-on-a-resume-with-no-experience`,
+      lastModified: new Date("2026-08-19"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: `${baseUrl}/guides/resume-action-verbs`,
       lastModified: new Date("2026-08-08"),
@@ -97,7 +95,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/guides/how-to-list-education-on-resume`,
-      lastModified: new Date("2026-08-11"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -115,7 +112,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/guides/administrative-assistant-resume-bullets`,
-      lastModified: new Date("2026-08-07"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

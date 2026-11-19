@@ -485,8 +485,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-900 px-4 py-8 text-center text-sm text-slate-400">
-        © 2026 ResumeClimb AI. Built by UDA Apps.
+      <footer className="border-t border-slate-900 px-4 py-10 text-center text-sm text-slate-400">
+        <div className="mx-auto max-w-6xl space-y-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+            <span className="font-semibold text-slate-300">
+              Free 2026 US Paycheck &amp; Tax Tools:
+            </span>
+            <a
+              href="https://pay.resumeclimbai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 transition hover:text-emerald-300"
+            >
+              No Tax on Overtime Calculator
+            </a>
+            <a
+              href="https://pay.resumeclimbai.com/no-tax-on-tips-calculator"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 transition hover:text-emerald-300"
+            >
+              No Tax on Tips Calculator
+            </a>
+            <a
+              href="https://pay.resumeclimbai.com/trump-account-calculator"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 transition hover:text-emerald-300"
+            >
+              530A Account Calculator
+            </a>
+            <a
+              href="https://pay.resumeclimbai.com/tipped-occupation-code"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 transition hover:text-emerald-300"
+            >
+              TTOC Code Finder
+            </a>
+          </div>
+
+          <p>© 2026 ResumeClimb AI. Built by UDA Apps.</p>
+        </div>
       </footer>
     </main>
   );
