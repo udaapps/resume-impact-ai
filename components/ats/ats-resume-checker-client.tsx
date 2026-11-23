@@ -9,6 +9,7 @@ import {
 import { sendGAEvent } from "@next/third-parties/google";
 import { toast } from "sonner";
 
+import FiverrAtsBanner from "@/components/FiverrAtsBanner";
 import AtsBulletRewriter from "@/components/ats/ats-bullet-rewriter";
 import AtsHistoryPanel from "@/components/ats/ats-history-panel";
 import AiResumeCoach from "@/components/ats/ai-resume-coach";
@@ -480,7 +481,7 @@ function TruthMatchColumn({
               {item.relatedResumeTerms.length >
                 0 && (
                 <p className="mt-2 text-xs leading-5 text-blue-200">
-                  Resume evidence: {" "}
+                  Resume evidence:{" "}
                   {item.relatedResumeTerms.join(
                     ", "
                   )}
@@ -581,37 +582,37 @@ export default function AtsResumeCheckerClient() {
 
   const [isAnalyzing, setIsAnalyzing] =
     useState(false);
-    const [isExportingPdf, setIsExportingPdf] =
-  useState(false);
+  const [isExportingPdf, setIsExportingPdf] =
+    useState(false);
 
   const [error, setError] = useState("");
 
   const [result, setResult] =
     useState<AnalysisResult | null>(null);
-    const [history, setHistory] = useState<
-  AtsAnalysisHistoryItem[]
->([]);
+  const [history, setHistory] = useState<
+    AtsAnalysisHistoryItem[]
+  >([]);
 
-const [historyLoaded, setHistoryLoaded] =
-  useState(false);
+  const [historyLoaded, setHistoryLoaded] =
+    useState(false);
   const lastCloudSaveKeyRef =
-  useRef<string>("");
+    useRef<string>("");
 
-useEffect(() => {
-  try {
-    const savedHistory =
-      getAtsAnalysisHistory();
+  useEffect(() => {
+    try {
+      const savedHistory =
+        getAtsAnalysisHistory();
 
-    setHistory(savedHistory);
-  } catch (historyError) {
-    console.error(
-      "Unable to load ATS history:",
-      historyError
-    );
-  } finally {
-    setHistoryLoaded(true);
-  }
-}, []);
+      setHistory(savedHistory);
+    } catch (historyError) {
+      console.error(
+        "Unable to load ATS history:",
+        historyError
+      );
+    } finally {
+      setHistoryLoaded(true);
+    }
+  }, []);
 
   const canAnalyze = useMemo(() => {
     return (
@@ -688,143 +689,130 @@ useEffect(() => {
         );
       }
 
-    const safeAnalysis = createSafeAnalysis(
-  data as Partial<AnalysisResult>
-);
+      const safeAnalysis = createSafeAnalysis(
+        data as Partial<AnalysisResult>
+      );
 
-setResult(safeAnalysis);
+      setResult(safeAnalysis);
 
-/*
- * Save to local browser history first.
- */
-try {
-  const savedItem =
-    saveAtsAnalysisHistory({
-      resumeText,
-      jobDescription,
+      try {
+        const savedItem =
+          saveAtsAnalysisHistory({
+            resumeText,
+            jobDescription,
 
-      result:
-        safeAnalysis as AtsHistoryAnalysisResult,
-    });
+            result:
+              safeAnalysis as AtsHistoryAnalysisResult,
+          });
 
-  setHistory((currentHistory) =>
-    [
-      savedItem,
+        setHistory((currentHistory) =>
+          [
+            savedItem,
 
-      ...currentHistory.filter(
-        (item) =>
-          item.id !== savedItem.id
-      ),
-    ].slice(0, 20)
-  );
-} catch (historyError) {
-  console.error(
-    "Unable to save local ATS history:",
-    historyError
-  );
+            ...currentHistory.filter(
+              (item) =>
+                item.id !== savedItem.id
+            ),
+          ].slice(0, 20)
+        );
+      } catch (historyError) {
+        console.error(
+          "Unable to save local ATS history:",
+          historyError
+        );
 
-  toast.warning(
-    "Analysis completed, but local history could not be saved."
-  );
-}
-
-/*
- * Create a stable key from the current input.
- * This prevents the same completed analysis
- * from being inserted twice during one session.
- */
-const cloudSaveKey = [
-  resumeText.trim(),
-  jobDescription.trim(),
-  safeAnalysis.overallScore,
-].join("::");
-
-if (
-  lastCloudSaveKeyRef.current !==
-  cloudSaveKey
-) {
-  try {
-    const jobTitle =
-      jobDescription
-        .split("\n")
-        .map((line) => line.trim())
-        .find(Boolean)
-        ?.slice(0, 120) ||
-      "ATS Resume Analysis";
-
-    const cloudRecord =
-      await saveResumeAnalysis({
-        title: jobTitle,
-
-        resumeText:
-          resumeText.trim(),
-
-        jobDescription:
-          jobDescription.trim(),
-
-        result:
-          safeAnalysis as unknown as ResumeAnalysisResult,
-
-        source: "web",
-      });
-
-    lastCloudSaveKeyRef.current =
-      cloudSaveKey;
-
-    console.log(
-      "ATS analysis saved to Supabase:",
-      cloudRecord.id
-    );
-
-    toast.success(
-      "Analysis saved to cloud.",
-      {
-        description:
-          "Your report is available in Dashboard, Reports, Analytics, and Compare.",
+        toast.warning(
+          "Analysis completed, but local history could not be saved."
+        );
       }
-    );
-  } catch (cloudSaveError) {
-    const cloudMessage =
-      cloudSaveError instanceof Error
-        ? cloudSaveError.message
-        : "Unable to save the analysis to cloud history.";
 
-    console.error(
-      "Unable to save cloud ATS history:",
-      cloudSaveError
-    );
+      const cloudSaveKey = [
+        resumeText.trim(),
+        jobDescription.trim(),
+        safeAnalysis.overallScore,
+      ].join("::");
 
-    /*
-     * The ATS checker may still be used by a
-     * visitor who is not signed in. The analysis
-     * should remain successful in that case.
-     */
-    if (
-      cloudMessage
-        .toLowerCase()
-        .includes(
-          "must be signed in"
-        )
-    ) {
-      toast.info(
-        "Analysis saved locally.",
-        {
-          description:
-            "Sign in to save future analyses to your cloud workspace.",
+      if (
+        lastCloudSaveKeyRef.current !==
+        cloudSaveKey
+      ) {
+        try {
+          const jobTitle =
+            jobDescription
+              .split("\n")
+              .map((line) => line.trim())
+              .find(Boolean)
+              ?.slice(0, 120) ||
+            "ATS Resume Analysis";
+
+          const cloudRecord =
+            await saveResumeAnalysis({
+              title: jobTitle,
+
+              resumeText:
+                resumeText.trim(),
+
+              jobDescription:
+                jobDescription.trim(),
+
+              result:
+                safeAnalysis as unknown as ResumeAnalysisResult,
+
+              source: "web",
+            });
+
+          lastCloudSaveKeyRef.current =
+            cloudSaveKey;
+
+          console.log(
+            "ATS analysis saved to Supabase:",
+            cloudRecord.id
+          );
+
+          toast.success(
+            "Analysis saved to cloud.",
+            {
+              description:
+                "Your report is available in Dashboard, Reports, Analytics, and Compare.",
+            }
+          );
+        } catch (cloudSaveError) {
+          const cloudMessage =
+            cloudSaveError instanceof Error
+              ? cloudSaveError.message
+              : "Unable to save the analysis to cloud history.";
+
+          console.error(
+            "Unable to save cloud ATS history:",
+            cloudSaveError
+          );
+
+          if (
+            cloudMessage
+              .toLowerCase()
+              .includes(
+                "must be signed in"
+              )
+          ) {
+            toast.info(
+              "Analysis saved locally.",
+              {
+                description:
+                  "Sign in to save future analyses to your cloud workspace.",
+              }
+            );
+          } else {
+            toast.warning(
+              "Analysis completed, but cloud save failed.",
+              {
+                description:
+                  cloudMessage,
+              }
+            );
+          }
         }
-      );
-    } else {
-      toast.warning(
-        "Analysis completed, but cloud save failed.",
-        {
-          description:
-            cloudMessage,
-        }
-      );
-    }
-  }
-}
-  
+      }
+
       sendGAEvent(
         "event",
         "ats_resume_analyze",
@@ -920,96 +908,98 @@ if (
 
     toast.success("ATS form cleared.");
   }
-async function handleExportCurrentPdf() {
-  if (!result) {
-    toast.error(
-      "Complete an ATS analysis before exporting a PDF."
-    );
 
-    return;
+  async function handleExportCurrentPdf() {
+    if (!result) {
+      toast.error(
+        "Complete an ATS analysis before exporting a PDF."
+      );
+
+      return;
+    }
+
+    setIsExportingPdf(true);
+
+    try {
+      await exportAtsAnalysisPdf({
+        resumeText,
+        jobDescription,
+        result:
+          result as AtsHistoryAnalysisResult,
+        title:
+          "ATS Resume Analysis Report",
+      });
+
+      sendGAEvent(
+        "event",
+        "ats_pdf_export",
+        {
+          source: "current_analysis",
+          overall_score:
+            result.overallScore,
+        }
+      );
+
+      toast.success(
+        "ATS PDF report downloaded."
+      );
+    } catch (pdfError) {
+      console.error(
+        "ATS PDF export error:",
+        pdfError
+      );
+
+      toast.error(
+        "Unable to export the PDF report.",
+        {
+          description:
+            "Please try again.",
+        }
+      );
+    } finally {
+      setIsExportingPdf(false);
+    }
   }
 
-  setIsExportingPdf(true);
+  function handleRestoreHistory(
+    historyItem: AtsAnalysisHistoryItem
+  ) {
+    setResumeText(historyItem.resumeText);
 
-  try {
-   await exportAtsAnalysisPdf({
-  resumeText,
-  jobDescription,
-  result:
-    result as AtsHistoryAnalysisResult,
-  title:
-    "ATS Resume Analysis Report",
-});
+    setJobDescription(
+      historyItem.jobDescription
+    );
+
+    setResult(
+      createSafeAnalysis(
+        historyItem.result as Partial<AnalysisResult>
+      )
+    );
+
+    setError("");
 
     sendGAEvent(
       "event",
-      "ats_pdf_export",
+      "ats_history_restore",
       {
-        source: "current_analysis",
         overall_score:
-          result.overallScore,
+          historyItem.result.overallScore,
+
+        history_item_id:
+          historyItem.id,
       }
     );
 
-    toast.success(
-      "ATS PDF report downloaded."
-    );
-  } catch (pdfError) {
-    console.error(
-      "ATS PDF export error:",
-      pdfError
-    );
-
-    toast.error(
-      "Unable to export the PDF report.",
-      {
-        description:
-          "Please try again.",
-      }
-    );
-  } finally {
-    setIsExportingPdf(false);
+    window.setTimeout(() => {
+      document
+        .getElementById("ats-results")
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+    }, 150);
   }
-}
 
-function handleRestoreHistory(
-  historyItem: AtsAnalysisHistoryItem
-) {
-  setResumeText(historyItem.resumeText);
-
-  setJobDescription(
-    historyItem.jobDescription
-  );
-
-  setResult(
-    createSafeAnalysis(
-      historyItem.result as Partial<AnalysisResult>
-    )
-  );
-
-  setError("");
-
-  sendGAEvent(
-    "event",
-    "ats_history_restore",
-    {
-      overall_score:
-        historyItem.result.overallScore,
-
-      history_item_id:
-        historyItem.id,
-    }
-  );
-
-  window.setTimeout(() => {
-    document
-      .getElementById("ats-results")
-      ?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-  }, 150);
-}
   return (
     <div className="px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -1222,21 +1212,22 @@ Tools and technologies`}
             Clear
           </button>
         </div>
+
         <section className="mt-12">
-  {historyLoaded ? (
-    <AtsHistoryPanel
-      history={history}
-      onHistoryChange={setHistory}
-      onRestore={handleRestoreHistory}
-    />
-  ) : (
-    <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-7">
-      <p className="text-sm text-slate-400">
-        Loading saved ATS analyses...
-      </p>
-    </div>
-  )}
-</section>
+          {historyLoaded ? (
+            <AtsHistoryPanel
+              history={history}
+              onHistoryChange={setHistory}
+              onRestore={handleRestoreHistory}
+            />
+          ) : (
+            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-7">
+              <p className="text-sm text-slate-400">
+                Loading saved ATS analyses...
+              </p>
+            </div>
+          )}
+        </section>
 
         {!result && (
           <section className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -1320,38 +1311,46 @@ Tools and technologies`}
                 employer ATS result.
               </p>
             </article>
-<div className="flex flex-col justify-center gap-3 sm:flex-row">
-  <button
-    type="button"
-    onClick={handleExportCurrentPdf}
-    disabled={isExportingPdf}
-    className="rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
-  >
-    {isExportingPdf
-      ? "Creating PDF..."
-      : "Download ATS PDF Report"}
-  </button>
 
-  <button
-    type="button"
-    onClick={() => {
-      window.print();
+            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={handleExportCurrentPdf}
+                disabled={isExportingPdf}
+                className="rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isExportingPdf
+                  ? "Creating PDF..."
+                  : "Download ATS PDF Report"}
+              </button>
 
-      sendGAEvent(
-        "event",
-        "ats_report_print",
-        {
-          overall_score:
-            result.overallScore,
-        }
-      );
-    }}
-    disabled={isExportingPdf}
-    className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 font-semibold text-slate-300 transition hover:border-blue-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-  >
-    Print Results
-  </button>
-</div>
+              <button
+                type="button"
+                onClick={() => {
+                  window.print();
+
+                  sendGAEvent(
+                    "event",
+                    "ats_report_print",
+                    {
+                      overall_score:
+                        result.overallScore,
+                    }
+                  );
+                }}
+                disabled={isExportingPdf}
+                className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 font-semibold text-slate-300 transition hover:border-blue-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Print Results
+              </button>
+            </div>
+
+            <FiverrAtsBanner
+              score={result.overallScore}
+              missingKeywordsCount={result.missingKeywords.length}
+              gigUrl="https://www.fiverr.com/s/Lda2G6p"
+            />
+
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <ScoreCard
                 label="Keywords"
@@ -1722,7 +1721,7 @@ Tools and technologies`}
               )}
             </article>
 
-                     <article className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+            <article className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
               <h2 className="text-xl font-bold text-white">
                 Recommended Improvements
               </h2>
@@ -1809,7 +1808,6 @@ Tools and technologies`}
             </div>
           </section>
         )}
-
       </div>
     </div>
   );
