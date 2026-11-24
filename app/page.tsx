@@ -244,7 +244,7 @@ export default function HomePage() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">
             Free Resume Tools and Practical Guidance
           </p>
-          
+
           {/* SEO වෙනස්කම් කරන ලද H1 Tag එක */}
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
             Free AI Resume Checker & ATS Grader to Build a Stronger Resume
@@ -271,7 +271,19 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-3 text-sm">
+          <p className="mt-4 text-sm text-slate-400">
+            Short on time or applying to competitive roles?{" "}
+            <a
+              href="https://www.fiverr.com/s/Lda2G6p?utm_source=resumeclimbai&utm_medium=hero_micro_cta&utm_campaign=ats_resume_fix"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-400 underline decoration-emerald-500/50 underline-offset-4 transition hover:text-emerald-300"
+            >
+              Get a $15 Human ATS Resume Fix on Fiverr →
+            </a>
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm">
             <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-blue-300">
               Free AI tools
             </span>
