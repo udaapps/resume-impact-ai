@@ -374,90 +374,91 @@ export default function ResumeBulletGeneratorClient({
     };
   }, [user]);
 
-async function handleGoogleLogin() {
-  setError("");
-  setSuccessMessage("");
+  async function handleGoogleLogin() {
+    setError("");
+    setSuccessMessage("");
 
-  try {
-    toast.loading("Opening Google sign-in...", {
-      id: "google-login",
-    });
-
-    const redirectTo =
-      window.location.hostname === "localhost"
-        ? "http://localhost:3000/"
-        : "https://www.resumeclimbai.com/";
-
-    sendGAEvent("event", "google_login_start", {
-      method: "google",
-    });
-
-    const { error: loginError } =
-      await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo,
-        },
+    try {
+      toast.loading("Opening Google sign-in...", {
+        id: "google-login",
       });
 
-    if (loginError) {
-      throw loginError;
+      const redirectTo =
+        window.location.hostname === "localhost"
+          ? "http://localhost:3000/"
+          : "https://www.resumeclimbai.com/";
+
+      sendGAEvent("event", "google_login_start", {
+        method: "google",
+      });
+
+      const { error: loginError } =
+        await supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo,
+          },
+        });
+
+      if (loginError) {
+        throw loginError;
+      }
+    } catch (loginError) {
+      const message =
+        loginError instanceof Error
+          ? loginError.message
+          : "Unable to start Google login.";
+
+      console.error(
+        "Google login exception:",
+        loginError
+      );
+
+      toast.error("Google login failed.", {
+        id: "google-login",
+        description: message,
+      });
+
+      setError(message);
     }
-  } catch (loginError) {
-    const message =
-      loginError instanceof Error
-        ? loginError.message
-        : "Unable to start Google login.";
-
-    console.error(
-      "Google login exception:",
-      loginError
-    );
-
-    toast.error("Google login failed.", {
-      id: "google-login",
-      description: message,
-    });
-
-    setError(message);
   }
-}
-async function handleLogout() {
-  setError("");
-  setSuccessMessage("");
 
-  try {
-    const { error: logoutError } =
-      await supabase.auth.signOut();
+  async function handleLogout() {
+    setError("");
+    setSuccessMessage("");
 
-    if (logoutError) {
-      throw logoutError;
+    try {
+      const { error: logoutError } =
+        await supabase.auth.signOut();
+
+      if (logoutError) {
+        throw logoutError;
+      }
+
+      setUser(null);
+      setHistory([]);
+      setSavedBullets([]);
+
+      sendGAEvent("event", "user_logout", {
+        method: "google",
+      });
+
+      toast.success("Signed out successfully.");
+    } catch (logoutError) {
+      const message =
+        logoutError instanceof Error
+          ? logoutError.message
+          : "Unable to sign out.";
+
+      console.error("Logout error:", logoutError);
+
+      toast.error("Sign out failed.", {
+        description: message,
+      });
+
+      setError(message);
     }
-
-    setUser(null);
-    setHistory([]);
-    setSavedBullets([]);
-
-    sendGAEvent("event", "user_logout", {
-      method: "google",
-    });
-
-    toast.success("Signed out successfully.");
-  } catch (logoutError) {
-    const message =
-      logoutError instanceof Error
-        ? logoutError.message
-        : "Unable to sign out.";
-
-    console.error("Logout error:", logoutError);
-
-    toast.error("Sign out failed.", {
-      description: message,
-    });
-
-    setError(message);
   }
-}
 
   async function handleGenerate() {
     if (!usageLoaded) {
@@ -1016,20 +1017,20 @@ async function handleLogout() {
               </>
             ) : (
               <div className="flex items-center gap-2">
-  <Link
-    href="/login"
-    className="rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-blue-500 hover:text-white sm:px-5 sm:py-2.5 sm:text-sm"
-  >
-    Sign In
-  </Link>
+                <Link
+                  href="/login"
+                  className="rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-blue-500 hover:text-white sm:px-5 sm:py-2.5 sm:text-sm"
+                >
+                  Sign In
+                </Link>
 
-  <Link
-    href="/signup"
-    className="rounded-full bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-500 sm:px-5 sm:py-2.5 sm:text-sm"
-  >
-    Create Account
-  </Link>
-</div>
+                <Link
+                  href="/signup"
+                  className="rounded-full bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-500 sm:px-5 sm:py-2.5 sm:text-sm"
+                >
+                  Create Account
+                </Link>
+              </div>
             )}
           </div>
         </div>
@@ -1651,11 +1652,42 @@ async function handleLogout() {
               )}
 
               {bullets.length > 0 && (
-                <p className="mt-5 text-sm leading-6 text-slate-500">
-                  Review every generated statement and keep only
-                  claims that accurately reflect your real
-                  experience.
-                </p>
+                <>
+                  <p className="mt-5 text-sm leading-6 text-slate-500">
+                    Review every generated statement and keep only
+                    claims that accurately reflect your real
+                    experience.
+                  </p>
+
+                  <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-indigo-500/30 bg-indigo-950/30 p-4 sm:flex-row sm:items-center sm:p-5">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                        Full Resume Optimization
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-white">
+                        Want a human expert to rewrite &amp; ATS-optimize your entire resume?
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-400">
+                        Get an 85+ ATS score with tailored keywords and clean formatting starting at $15.
+                      </p>
+                    </div>
+
+                    <a
+                      href="https://www.fiverr.com/s/Lda2G6p?utm_source=resumeclimbai&utm_medium=bullet_generator_results&utm_campaign=ats_resume_fix"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        sendGAEvent("event", "fiverr_cta_click", {
+                          event_category: "conversion",
+                          event_label: "resumeclimbai_bullet_generator_results",
+                        })
+                      }
+                      className="inline-flex shrink-0 items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:text-sm"
+                    >
+                      Get $15 ATS Fix on Fiverr →
+                    </a>
+                  </div>
+                </>
               )}
             </section>
           )}
