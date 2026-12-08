@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Toaster } from "sonner";
-import Link from "next/link"; // මෙය අලුතින් එකතු කරන ලදි
+import Link from "next/link";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
@@ -33,16 +33,6 @@ export const metadata: Metadata = {
   description:
     "Create ATS-friendly resume bullet points with AI. Generate achievement-focused bullets, improve your resume, analyze ATS score, and export to PDF, DOCX or TXT.",
 
-  keywords: [
-    "AI resume bullet generator",
-    "resume bullet generator",
-    "resume bullet point generator",
-    "ATS resume generator",
-    "resume achievement generator",
-    "resume bullet rewriter",
-    "AI resume writer",
-  ],
-
   authors: [
     {
       name: "UDA Apps",
@@ -52,14 +42,9 @@ export const metadata: Metadata = {
   creator: "UDA Apps",
   publisher: "UDA Apps",
 
-  alternates: {
-    canonical: "/",
-  },
-
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: "ResumeClimb AI",
     title: "Free AI Resume Bullet Generator | ResumeClimb AI",
     description:
@@ -109,26 +94,39 @@ export default function RootLayout({
       >
         <ThemeProvider>
           {/* Main Content */}
-          <div className="flex-grow">
-            {children}
-          </div>
+          <div className="flex-grow">{children}</div>
 
-          {/* --- ADDED FOOTER SECTION --- */}
-          <footer className="border-t border-slate-800 bg-slate-950 py-8 text-center text-sm text-slate-500">
+          {/* Global Footer */}
+          <footer className="print:hidden border-t border-slate-800 bg-slate-950 py-8 text-center text-sm text-slate-500">
             <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-4">
-              <Link href="/about" className="hover:text-slate-300 transition-colors">
+              <Link
+                href="/about"
+                className="hover:text-slate-300 transition-colors"
+              >
                 About
               </Link>
-              <Link href="/editorial-policy" className="hover:text-slate-300 transition-colors">
+              <Link
+                href="/editorial-policy"
+                className="hover:text-slate-300 transition-colors"
+              >
                 Editorial Policy
               </Link>
-              <Link href="/privacy-policy" className="hover:text-slate-300 transition-colors">
+              <Link
+                href="/privacy-policy"
+                className="hover:text-slate-300 transition-colors"
+              >
                 Privacy Policy
               </Link>
-              <Link href="/terms-of-service" className="hover:text-slate-300 transition-colors">
+              <Link
+                href="/terms-of-service"
+                className="hover:text-slate-300 transition-colors"
+              >
                 Terms of Service
               </Link>
-              <Link href="/contact" className="hover:text-slate-300 transition-colors">
+              <Link
+                href="/contact"
+                className="hover:text-slate-300 transition-colors"
+              >
                 Contact Us
               </Link>
             </div>
@@ -136,7 +134,6 @@ export default function RootLayout({
               © {new Date().getFullYear()} ResumeClimb AI. Built by UDA Apps.
             </div>
           </footer>
-          {/* --- END FOOTER SECTION --- */}
 
           <Toaster
             richColors

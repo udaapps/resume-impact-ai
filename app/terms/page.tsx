@@ -1,25 +1,33 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+
+const PAGE_URL = "https://www.resumeclimbai.com/terms-of-service";
+const PAGE_TITLE = "Terms of Service";
+const PAGE_DESCRIPTION =
+  "Terms of Service for ResumeClimb AI, including acceptable use, AI-generated content, resume accuracy, ATS estimates, and service limitations.";
 
 export const metadata: Metadata = {
-  title: "Terms of Use",
-  description:
-    "Terms of Use for ResumeClimb AI, including acceptable use, AI-generated content, resume accuracy, and service limitations.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://www.resumeclimbai.com/terms",
+    canonical: PAGE_URL,
+  },
+  openGraph: {
+    type: "website",
+    url: PAGE_URL,
+    siteName: "ResumeClimb AI",
+    title: `${PAGE_TITLE} | ResumeClimb AI`,
+    description: PAGE_DESCRIPTION,
   },
 };
 
-export default function TermsPage() {
+export default function TermsOfServicePage() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-3xl px-6 py-16">
-        <h1 className="text-4xl font-bold tracking-tight">
-          Terms of Use
-        </h1>
+        <h1 className="text-4xl font-bold tracking-tight">Terms of Service</h1>
 
-        <p className="mt-4 text-slate-400">
-          Last updated: August 24, 2026
-        </p>
+        <p className="mt-4 text-slate-400">Last updated: August 24, 2026</p>
 
         <div className="mt-10 space-y-8 leading-7 text-slate-300">
           <section>
@@ -63,9 +71,9 @@ export default function TermsPage() {
             </h2>
             <p className="mt-3">
               ATS scores, keyword matches, and resume assessments are
-              educational estimates only. They do not represent an employer&apos;s
-              actual applicant tracking system and do not guarantee interviews,
-              employment, rankings, or other outcomes.
+              educational estimates only. They do not represent an
+              employer&apos;s actual applicant tracking system and do not
+              guarantee interviews, employment, rankings, or other outcomes.
             </p>
           </section>
 
@@ -97,20 +105,25 @@ export default function TermsPage() {
               7. Limitation of liability
             </h2>
             <p className="mt-3">
-              To the extent permitted by law, ResumeClimb AI is provided
-              without guarantees regarding employment outcomes or the accuracy
-              of AI-generated suggestions. Users remain responsible for their
-              final documents and decisions.
+              To the extent permitted by law, ResumeClimb AI is provided without
+              guarantees regarding employment outcomes or the accuracy of
+              AI-generated suggestions. Users remain responsible for their final
+              documents and decisions.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white">
-              8. Contact
-            </h2>
+            <h2 className="text-2xl font-semibold text-white">8. Contact</h2>
             <p className="mt-3">
-              If you have questions about these Terms of Use, contact us through
-              the contact method provided on ResumeClimb AI.
+              If you have questions about these Terms of Service, reach out
+              through our{" "}
+              <Link
+                href="/contact"
+                className="font-medium text-blue-400 underline underline-offset-4 transition hover:text-blue-300"
+              >
+                Contact page
+              </Link>
+              .
             </p>
           </section>
         </div>
