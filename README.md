@@ -3,7 +3,12 @@
 **Free, truth-first AI tools for writing stronger resume bullets and comparing a resume with a target job description.**
 
 [Visit ResumeClimb AI](https://www.resumeclimbai.com)
+## Use Directly in Claude Code, Cursor, or Codex (Agensi Skill)
 
+Want to run this directly inside your AI coding agent with live **Indeed**, **Google Jobs**, and **Y Combinator** job data (no API keys required)?
+
+Install the official packaged skill on Agensi:
+**[Resume ATS Score Checker & Bullet Optimizer on Agensi](https://www.agensi.io/skills/resume-ats-score-checker-bullet-optimizer)**
 ResumeClimb AI helps job seekers present genuine responsibilities, skills, projects, and achievements more clearly. The platform combines practical resume-writing guidance with AI-assisted tools while reminding users to verify every final claim.
 
 ## Core tools
